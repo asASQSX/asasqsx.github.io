@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人介绍</title>
+  <!-- 使用优雅的 Inter 字体，提升现代感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 图标库 (免费) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #fafafa;
+      color: #1a1a1a;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- 导航栏 ----- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #555 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1a1a1a;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #888;
+    }
+
+    .nav-cta {
+      background: #1a1a1a;
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .nav-cta:hover {
+      background: #333 !important;
+      color: white !important;
+      transform: scale(0.97);
+    }
+
+    /* ----- Hero 区域 ----- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 80vh;
+      padding: 40px 0 60px;
+    }
+
+    .hero-badge {
+      background: #eaeaea;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #333;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 10vw, 5.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      max-width: 900px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(145deg, #000, #555);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #444;
+      max-width: 560px;
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      background: #1a1a1a;
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: #333;
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #1a1a1a;
+      border: 1px solid #ccc;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      border-color: #1a1a1a;
+      background: #f0f0f0;
+    }
+
+    /* ----- 精选作品 (卡片) ----- */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 80px 0 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 4px;
+      background: #1a1a1a;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .project-thumb {
+      background: #eaeef3;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a1a1a;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      background-image: repeating-linear-gradient(45deg, #ddd 0px, #ddd 2px, #f0f0f0 2px, #f0f0f0 8px);
+    }
+
+    .project-content {
+      padding: 24px 24px 28px;
+    }
+
+    .project-content h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project-content p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background: #f0f0f0;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #333;
+    }
+
+    /* ----- 关于我 (简约区块) ----- */
+    .about-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background: white;
+      padding: 48px 48px 56px;
+      border-radius: 32px;
+      margin: 60px 0 80px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .about-wrap h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .about-wrap p {
+      font-size: 1.05rem;
+      max-width: 700px;
+      color: #333;
+    }
+
+    .about-highlight {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #1a1a1a;
+      border-left: 4px solid #1a1a1a;
+      padding-left: 20px;
+    }
+
+    /* ----- Footer / 页脚 ----- */
+    footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      padding: 40px 0 48px;
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .footer-cta {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 24px;
+      font-size: 1.3rem;
+    }
+
+    .social-links a {
+      color: #1a1a1a;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: #888;
+    }
+
+    .footer-copy {
+      color: #888;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 640px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .hero {
+        min-height: 60vh;
+      }
+      .about-wrap {
+        padding: 32px 24px;
+      }
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 导航 -->
+    <nav>
+      <div class="logo">◈ UltimateAesthetics</div>
+      <div class="nav-links">
+        <a href="mailto:test91520@starlightpro.dpdns.org">E-mail</a>
+        <a href="https://qm.qq.com/q/Lt6MlkvwKQ">QQ</a>
+        <a href="https://github.com/asasqsx">GitHhub</a>
+        <a href="#" class="nav-cta"><i class="fas fa-paper-plane" style="margin-right: 6px;"></i> 联系</a>
+      </div>
+    </nav>
+
+    <!-- Hero 主视觉 -->
+    <section class="hero">
+      <span class="hero-badge"><i class="fas fa-code" style="margin-right: 6px;"></i> 独立开发 · 设计</span>
+      <h1>
+        你好，我是 <span class="highlight">UltimateAesthetics</span><br>
+        创造简洁有力的数字体验
+      </h1>
+      <p>
+        全栈设计师 &amp; 开发者。我专注于通过优雅的代码与克制的视觉，<br> 帮我讲好故事，让我的产品更有温度。
+      </p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary"><i class="fas fa-arrow-right"></i> 查看作品</a>
+        <a href="#" class="btn-secondary"><i class="fas fa-comment"></i> 聊聊合作</a>
+      </div>
+    </section>
+
+    <!-- 精选作品 -->
+    <h2 class="section-title">精选平台</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-thumb">
+          <span><i class="fas fa-cube" style="margin-right: 8px;"></i> 品牌 · GitHub</span>
+        </div>
+        <div class="project-content">
+          <h3>GitHub</h3>
+          <p>为GitHub品牌打造的全新数字形象，融合东方意境与现代交互。</p>
+          <span class="project-tag">UI/UX · 2026</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">
+          <span><i class="fas fa-mobile-alt" style="margin-right: 8px;"></i> 工具 · 效率应用</span>
+        </div>
+        <div class="project-content">
+          <h3>uutool</h3>
+          <p>极简专注工具，上线首月下载量 2w+。</p>
+          <span class="project-tag">Flutter · 2025</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">
+          <span><i class="fas fa-pen-fancy" style="margin-right: 8px;"></i> 视觉 · 个人实验</span>
+        </div>
+        <div class="project-content">
+          <h3>字愈 · html</h3>
+          <p>用文字与动效探讨「治愈」主题，入选 2025 GitHub设计周。</p>
+          <span class="project-tag">创意编程 · 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于 / 个人介绍 -->
+    <div class="about-wrap">
+      <h2>关于 · UltimateAesthetics</h2>
+      <p>
+        我是一名热爱把复杂变简单的设计师与开发者。从业 6 年，服务过 30+ 家中小企业与初创团队。
+        我相信好的数字产品不仅是功能的堆砌，更是艺术与技术的平衡。
+      </p>
+      <div class="about-highlight">
+        “化繁为简，追求极致。目前开放合作，期待你的来信。”
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-cta">
+        <i class="fas fa-envelope" style="margin-right: 10px; color: #1a1a1a;"></i> 林一 · 独立工作室
+      </div>
+      <div class="social-links">
+        <a href="imI'm.qq.com" aria-label="QQ"><i class="fab fa-xiaohongshu"></i></a>
+        <a href="mailmail.qq.com" aria-label="邮箱"><i class="fas fa-envelope"></i></a>
+      </div>
+      <div class="footer-copy">
+        © 2026 UltimateAesthetics · 用设计驱动价值
+      </div>
+    </footer>
+
+  </div>
+  <!-- 容器结束 -->
+</body>
+</html>
